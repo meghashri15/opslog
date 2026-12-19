@@ -1,5 +1,5 @@
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
-
+const { SERVICES, SEVERITIES } = require("./constants");
 // Each function returns an error message, or null if the input is fine.
 
 const validateRegisterInput = ({ name, email, password } = {}) => {
@@ -30,5 +30,35 @@ const validateLoginInput = ({ email, password } = {}) => {
   }
   return null;
 };
-
-module.exports = { validateRegisterInput, validateLoginInput };
+const validateCreateIncident = ({
+  title,
+  description,
+  service,
+  severity,
+} = {}) => {
+  if (
+    typeof title !== "string" ||
+    title.trim().length < 3 ||
+    title.trim().length > 100
+  ) {
+    return "Title must be between 3 and 100 characters";
+  }
+  if (
+    description !== undefined &&
+    (typeof description !== "string" || description.length > 2000)
+  ) {
+    return "Description must be text up to 2000 characters";
+  }
+  if (!SERVICES.includes(service)) {
+    return `Service must be one of: ${SERVICES.join(", ")}`;
+  }
+  if (!SEVERITIES.includes(severity)) {
+    return `Severity must be one of: ${SEVERITIES.join(", ")}`;
+  }
+  return null;
+};
+module.exports = {
+  validateRegisterInput,
+  validateLoginInput,
+  validateCreateIncident,
+};

@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
-
+const incidentRoutes = require("./routes/incidentRoutes");
 const authRoutes = require("./routes/authRoutes"); // NEW
 const { notFound, errorHandler } = require("./middleware/errorMiddleware"); // NEW
 
@@ -21,7 +21,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes); // NEW
-
+app.use("/api/incidents", incidentRoutes);
 // These two MUST stay last
 app.use(notFound); // NEW
 app.use(errorHandler); // NEW
