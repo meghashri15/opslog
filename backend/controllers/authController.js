@@ -60,5 +60,13 @@ const login = async (req, res) => {
 
   sendAuthResponse(res, 200, user);
 };
-
-module.exports = { register, login };
+// GET /api/auth/me  (protected)
+const getMe = async (req, res) => {
+  res.status(200).json({
+    success: true,
+    data: {
+      user: { id: req.user._id, name: req.user.name, email: req.user.email },
+    },
+  });
+};
+module.exports = { register, login, getMe };
