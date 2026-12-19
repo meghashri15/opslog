@@ -2,13 +2,14 @@ const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 
+const authRoutes = require("./routes/authRoutes"); // NEW
+const { notFound, errorHandler } = require("./middleware/errorMiddleware"); // NEW
+
 const app = express();
 
-// Middleware: runs on every request before it reaches a route
 app.use(cors());
 app.use(express.json());
 
-// Health-check route: lets us confirm the API (and database) are alive
 app.get("/api/health", (req, res) => {
   const dbConnected = mongoose.connection.readyState === 1;
 
@@ -18,5 +19,11 @@ app.get("/api/health", (req, res) => {
     database: dbConnected ? "connected" : "disconnected",
   });
 });
+
+app.use("/api/auth", authRoutes); // NEW
+
+// These two MUST stay last
+app.use(notFound); // NEW
+app.use(errorHandler); // NEW
 
 module.exports = app;
