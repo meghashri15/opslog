@@ -1,5 +1,5 @@
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
-const { SERVICES, SEVERITIES } = require("./constants");
+const { SERVICES, SEVERITIES, STATUSES } = require("./constants");
 // Each function returns an error message, or null if the input is fine.
 
 const validateRegisterInput = ({ name, email, password } = {}) => {
@@ -57,8 +57,46 @@ const validateCreateIncident = ({
   }
   return null;
 };
+// Every field is optional here, but any field that IS sent must be valid.
+const validateUpdateIncident = ({
+  title,
+  description,
+  service,
+  severity,
+  status,
+  resolutionNote,
+} = {}) => {
+  if (
+    title !== undefined &&
+    (typeof title !== "string" ||
+      title.trim().length < 3 ||
+      title.trim().length > 100)
+  ) {
+    return "Title must be between 3 and 100 characters";
+  }
+  if (
+    description !== undefined &&
+    (typeof description !== "string" || description.length > 2000)
+  ) {
+    return "Description must be text up to 2000 characters";
+  }
+  if (service !== undefined && !SERVICES.includes(service)) {
+    return `Service must be one of: ${SERVICES.join(", ")}`;
+  }
+  if (severity !== undefined && !SEVERITIES.includes(severity)) {
+    return `Severity must be one of: ${SEVERITIES.join(", ")}`;
+  }
+  if (status !== undefined && !STATUSES.includes(status)) {
+    return `Status must be one of: ${STATUSES.join(", ")}`;
+  }
+  if (resolutionNote !== undefined && typeof resolutionNote !== "string") {
+    return "Resolution note must be text";
+  }
+  return null;
+};
 module.exports = {
   validateRegisterInput,
   validateLoginInput,
   validateCreateIncident,
+  validateUpdateIncident,
 };
