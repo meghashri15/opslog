@@ -308,8 +308,21 @@ Open the frontend URL in your browser:
 Register an account or log in to start using OpsLog.
 
 ---
+## 9. Deployment Status
 
-## 9. Testing and Validation
+OpsLog has not been deployed to a public hosting platform. The application is currently configured to run locally on a development machine.
+
+To access the application, start both the frontend and backend by following the setup and running instructions above.
+
+- **Frontend:** `http://localhost:5173`
+- **Backend:** `http://localhost:5000`
+- **Database:** MongoDB Atlas
+
+There is currently no publicly hosted live demo. The source code and instructions to run the application locally are available in this repository.
+
+---
+
+## 10. Testing and Validation
 
 The application was tested locally to verify its main workflows.
 
@@ -345,7 +358,7 @@ These commands are available in the frontend package configuration.
 
 ---
 
-## 10. Known Limitations
+## 11. Known Limitations
 
 - Service health indicators are calculated from incidents recorded in OpsLog. They do not represent real-time infrastructure monitoring.
 - The application currently uses JWT-based authentication without a token refresh mechanism.
@@ -356,7 +369,7 @@ These commands are available in the frontend package configuration.
 
 ---
 
-## 11. Future Improvements
+## 12. Future Improvements
 
 Potential improvements include:
 
@@ -371,7 +384,7 @@ Potential improvements include:
 
 ---
 
-## 12. Author
+## 13. Author
 
 **Megha Shri**
 
