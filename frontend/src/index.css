@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Main backgrounds and cards */
+:root[data-theme="dark"] .bg-white {
+  background-color: #1e293b !important;
+}
+
+:root[data-theme="dark"] .bg-slate-50 {
+  background-color: #172033 !important;
+}
+
+:root[data-theme="dark"] .bg-slate-100 {
+  background-color: #0f172a !important;
+}
+
+/* Text visibility */
+:root[data-theme="dark"] .text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+:root[data-theme="dark"] .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+:root[data-theme="dark"] .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+:root[data-theme="dark"] .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+:root[data-theme="dark"] .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Borders */
+:root[data-theme="dark"] .border-slate-200,
+:root[data-theme="dark"] .border-slate-300 {
+  border-color: #475569 !important;
+}
+
+/* Form fields */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8;
+}
+
+:root[data-theme="dark"] option {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+/* Table hover */
+:root[data-theme="dark"] .hover\:bg-slate-50:hover {
+  background-color: #334155 !important;
+}
+
+/* Status and resolution messages */
+:root[data-theme="dark"] .bg-green-50 {
+  background-color: #143b2b !important;
+}
+
+:root[data-theme="dark"] .text-green-800 {
+  color: #86efac !important;
+}
+
+:root[data-theme="dark"] .bg-red-50 {
+  background-color: #451a1a !important;
+}
+
+:root[data-theme="dark"] .text-red-700 {
+  color: #fca5a5 !important;
+}
